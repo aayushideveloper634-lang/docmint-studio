@@ -5,7 +5,7 @@
 .tool-header {
   background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
   color: var(--text-light);
-  padding: 2rem 0 2.25rem;
+  padding: 1rem 0 1.15rem;
 }
 
 .tool-header-top {
@@ -13,8 +13,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
 }
 
 .back-hub-link {
@@ -25,8 +25,8 @@
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: var(--radius-pill);
-  padding: 0.38rem 0.85rem;
-  font-size: 0.86rem;
+  padding: 0.28rem 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -37,19 +37,20 @@
 
 .tool-header h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
-  margin: 0 0 0.45rem;
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  margin: 0 0 0.25rem;
+  line-height: 1.15;
 }
 
 .tool-header p {
   margin: 0;
   color: rgba(255, 255, 255, 0.92);
-  max-width: 68ch;
-  font-size: 1.02rem;
+  max-width: 74ch;
+  font-size: 0.94rem;
 }
 
 .workspace-wrap {
-  padding: 2rem 0 3rem;
+  padding: 1.35rem 0 2.5rem;
 }
 
 .workspace-grid {
@@ -72,10 +73,30 @@
   border: 2.5px dashed #5EEAD4;
   background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
   border-radius: var(--radius-md);
-  padding: 2.35rem 1.25rem;
+  padding: 1.85rem 1.25rem;
   text-align: center;
   cursor: pointer;
-  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+  transition: border-color var(--transition), background-color var(--transition), padding var(--transition);
+}
+
+.dropzone.is-compact {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.dropzone.is-compact .dropzone-icon,
+.dropzone.is-compact p {
+  display: none;
+}
+
+.dropzone.is-compact h2 {
+  font-size: 1rem;
+  margin: 0;
 }
 
 .dropzone:hover,
@@ -481,6 +502,112 @@
 .related-pill:hover {
   background: var(--teal-700);
   color: var(--text-light);
+}
+
+/* Blurred Spotlight Download Modal */
+.result-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.result-modal-backdrop.is-open {
+  display: flex;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+.result-modal {
+  position: relative;
+  width: min(100%, 480px);
+  background: var(--bg-surface);
+  border: 2px solid #99F6E4;
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem 1.75rem;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+  text-align: center;
+}
+
+.result-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text-main);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.result-modal-close:hover {
+  background: var(--border-subtle);
+}
+
+.result-modal-badge {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: var(--bg-mint-soft);
+  color: var(--emerald-600);
+  border: 2px solid #A7F3D0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.result-modal h2 {
+  font-family: var(--font-display);
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  color: var(--text-main);
+}
+
+.result-modal-meta {
+  margin: 0 0 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.result-modal-filepill {
+  display: inline-block;
+  background: var(--bg-teal-soft);
+  color: var(--teal-800);
+  border: 1px solid #99F6E4;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  word-break: break-all;
+}
+
+.result-modal-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @media (max-width: 920px) {

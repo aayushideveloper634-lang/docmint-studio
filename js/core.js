@@ -48,35 +48,96 @@
     bannerEl.textContent = message;
   }
 
+  let activeModalBlob = null;
+  let activeModalFilename = "";
+
+  function ensureResultModal() {
+    let backdrop = document.getElementById("docmint-result-modal");
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement("div");
+    backdrop.id = "docmint-result-modal";
+    backdrop.className = "result-modal-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-labelledby", "dm-modal-title");
+    backdrop.innerHTML = `
+      <div class="result-modal">
+        <button type="button" class="result-modal-close" aria-label="Close popup">✕</button>
+        <div class="result-modal-badge" aria-hidden="true">✓</div>
+        <h2 id="dm-modal-title">Ready to Download!</h2>
+        <p id="dm-modal-summary" class="result-modal-meta"></p>
+        <div id="dm-modal-filename" class="result-modal-filepill"></div>
+        <div class="result-modal-actions">
+          <button type="button" id="dm-modal-download" class="btn-coral" style="width:100%;">Download File</button>
+          <button type="button" id="dm-modal-done" class="btn-outline" style="width:100%;">Continue / Edit More</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const close = () => backdrop.classList.remove("is-open");
+    backdrop.querySelector(".result-modal-close").addEventListener("click", close);
+    backdrop.querySelector("#dm-modal-done").addEventListener("click", close);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backdrop.classList.contains("is-open")) close();
+    });
+    backdrop.querySelector("#dm-modal-download").addEventListener("click", () => {
+      if (activeModalBlob && activeModalFilename) {
+        downloadBlob(activeModalBlob, activeModalFilename);
+      }
+    });
+
+    return backdrop;
+  }
+
   function showResult(resultBoxEl, { title, summary, blob, filename, extraUrl, extraLabel }) {
-    if (!resultBoxEl) return;
-    resultBoxEl.classList.add("is-visible");
-    const titleEl = resultBoxEl.querySelector("[data-result-title]");
-    const summaryEl = resultBoxEl.querySelector("[data-result-summary]");
-    const dlBtn = resultBoxEl.querySelector("[data-result-download]");
-    const extraBtn = resultBoxEl.querySelector("[data-result-extra]");
+    activeModalBlob = blob;
+    activeModalFilename = filename;
 
-    if (titleEl) titleEl.textContent = title || "Ready to Download!";
-    if (summaryEl) summaryEl.textContent = summary || "";
+    if (resultBoxEl) {
+      resultBoxEl.classList.add("is-visible");
+      const titleEl = resultBoxEl.querySelector("[data-result-title]");
+      const summaryEl = resultBoxEl.querySelector("[data-result-summary]");
+      const dlBtn = resultBoxEl.querySelector("[data-result-download]");
+      const extraBtn = resultBoxEl.querySelector("[data-result-extra]");
 
-    if (dlBtn) {
-      dlBtn.onclick = () => downloadBlob(blob, filename);
-      dlBtn.textContent = `Download ${filename}`;
-    }
+      if (titleEl) titleEl.textContent = title || "Ready to Download!";
+      if (summaryEl) summaryEl.textContent = summary || "";
 
-    if (extraBtn) {
-      if (extraUrl && extraLabel) {
-        extraBtn.style.display = "inline-flex";
-        extraBtn.href = extraUrl;
-        extraBtn.textContent = extraLabel;
-      } else {
-        extraBtn.style.display = "none";
+      if (dlBtn) {
+        dlBtn.onclick = () => downloadBlob(blob, filename);
+        dlBtn.textContent = `Download ${filename}`;
+      }
+
+      if (extraBtn) {
+        if (extraUrl && extraLabel) {
+          extraBtn.style.display = "inline-flex";
+          extraBtn.href = extraUrl;
+          extraBtn.textContent = extraLabel;
+        } else {
+          extraBtn.style.display = "none";
+        }
       }
     }
+
+    // Pop centered blurred spotlight modal so the user sees the completed file immediately
+    const backdrop = ensureResultModal();
+    backdrop.querySelector("#dm-modal-title").textContent = title || "Ready to Download!";
+    backdrop.querySelector("#dm-modal-summary").textContent = summary || "";
+    backdrop.querySelector("#dm-modal-filename").textContent = filename;
+    backdrop.querySelector("#dm-modal-download").textContent = `Download ${filename}`;
+    backdrop.classList.add("is-open");
+    backdrop.querySelector("#dm-modal-download").focus();
   }
 
   function hideResult(resultBoxEl) {
     if (resultBoxEl) resultBoxEl.classList.remove("is-visible");
+    const backdrop = document.getElementById("docmint-result-modal");
+    if (backdrop) backdrop.classList.remove("is-open");
   }
 
   function setupDropzone(dropzoneEl, inputEl, onFiles) {
@@ -188,6 +249,16 @@
           "Message validated! Because DocMint Studio is 100% static without a backend server, connect Formspree or Web3Forms in contact.html when you want live inbox delivery.";
         contactForm.reset();
       });
+    }
+    // Automatically compact dropzone once files are added so file queue & action controls stay above the fold
+    const dropzone = document.getElementById("dropzone");
+    const fileQueue = document.getElementById("file-queue");
+    if (dropzone && fileQueue && window.MutationObserver) {
+      const syncCompact = () => {
+        dropzone.classList.toggle("is-compact", fileQueue.children.length > 0);
+      };
+      new MutationObserver(syncCompact).observe(fileQueue, { childList: true });
+      syncCompact();
     }
   }
 
