@@ -1,0 +1,16 @@
+{
+  "name": "DocMint Studio",
+  "short_name": "DocMint",
+  "description": "100% browser-based private PDF, Image, HTML, and OCR studio with exact-KB compression and custom file renaming.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
