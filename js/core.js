@@ -222,6 +222,29 @@
       });
     }
 
+    // Mega-menu dropdown toggle for click/touch + Esc key support
+    document.querySelectorAll(".nav-dropdown").forEach((dd) => {
+      const trigger = dd.querySelector(".nav-dropdown-trigger");
+      if (!trigger) return;
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        const isOpen = dd.classList.toggle("is-open");
+        trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+      document.addEventListener("click", (e) => {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          dd.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
     const backTop = document.getElementById("back-to-top");
     if (backTop) {
       const toggleTop = () => backTop.classList.toggle("is-visible", window.scrollY > 300);
@@ -233,21 +256,57 @@
     const contactForm = document.getElementById("contact-form");
     if (contactForm) {
       const statusEl = document.getElementById("contact-form-status");
-      contactForm.addEventListener("submit", (e) => {
+      contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = contactForm.querySelector("#contact-name").value.trim();
         const email = contactForm.querySelector("#contact-email").value.trim();
         const msg = contactForm.querySelector("#contact-message").value.trim();
+        const keyInput = contactForm.querySelector('input[name="access_key"]');
+        const accessKey = keyInput ? keyInput.value.trim() : "";
+
         statusEl.className = "form-status";
         if (!name || !email || !msg) {
           statusEl.classList.add("is-error");
           statusEl.textContent = "Please fill in your name, email address, and message.";
           return;
         }
-        statusEl.classList.add("is-success");
-        statusEl.textContent =
-          "Message validated! Because DocMint Studio is 100% static without a backend server, connect Formspree or Web3Forms in contact.html when you want live inbox delivery.";
-        contactForm.reset();
+
+        if (!accessKey || accessKey === "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE") {
+          statusEl.classList.add("is-success");
+          statusEl.textContent =
+            "Form validated locally! Paste your Web3Forms Access Key into contact.html (see the access_key line) to deliver real emails.";
+          contactForm.reset();
+          return;
+        }
+
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const resp = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: accessKey,
+              subject: "New message from DocMint Studio Contact",
+              name,
+              email,
+              message: msg
+            })
+          });
+          const data = await resp.json();
+          if (resp.ok && data.success) {
+            statusEl.classList.add("is-success");
+            statusEl.textContent = "Thank you! Your message has been sent successfully.";
+            contactForm.reset();
+          } else {
+            throw new Error(data.message || "Submission failed.");
+          }
+        } catch (err) {
+          statusEl.classList.add("is-error");
+          statusEl.textContent = err.message || "Could not send message. Please try again.";
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
       });
     }
     // Automatically compact dropzone once files are added so file queue & action controls stay above the fold
