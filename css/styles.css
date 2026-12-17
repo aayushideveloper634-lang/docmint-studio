@@ -671,6 +671,47 @@ textarea {
   color: var(--text-muted);
 }
 
+.presets-section {
+  padding: 2.5rem 0 3rem;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.preset-link-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--teal-600);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.05rem;
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.preset-link-card:hover {
+  transform: translateY(-2px);
+  border-left-color: var(--coral-500);
+  color: var(--teal-700);
+}
+
+.preset-link-card strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.preset-link-card span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    Buttons & Designated AdSense Slots
    ========================================================================== */
@@ -967,7 +1008,8 @@ textarea {
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .feature-pillars {
+  .feature-pillars,
+  .presets-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .footer-grid {
@@ -1014,6 +1056,7 @@ textarea {
 @media (max-width: 600px) {
   .tools-grid,
   .feature-pillars,
+  .presets-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
