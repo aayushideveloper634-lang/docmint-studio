@@ -1,6 +1,6 @@
 {
-  "name": "DocMint Studio",
-  "short_name": "DocMint",
+  "name": "DocPdfStudio",
+  "short_name": "DocPdfStudio",
   "description": "100% browser-based private PDF, Image, HTML, and OCR studio with exact-KB compression and custom file renaming.",
   "start_url": "/",
   "display": "standalone",

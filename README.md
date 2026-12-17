@@ -1,4 +1,4 @@
-# DocMint Studio — 18 Free Private Browser PDF, Image & HTML Tools
+# DocPdfStudio — 18 Free Private Browser PDF, Image & HTML Tools
 
 A lightweight, **$0-server-cost**, 100% browser-based alternative to online PDF converters—featuring zero file uploads, free OCR, exact target-KB compression, any-to-any image conversion, HTML/Markdown to PDF, and built-in custom file renaming.
 
@@ -25,7 +25,7 @@ Open `http://localhost:8090` in your browser.
    git config user.name "aayushideveloper634-lang"
    git config user.email "<your-personal-github-email>"
    git add .
-   git commit -m "Launch DocMint Studio"
+   git commit -m "Launch DocPdfStudio"
    git branch -M main
    git remote add origin https://aayushideveloper634-lang@github.com/aayushideveloper634-lang/docmint-studio.git
    git push -u origin main
@@ -35,7 +35,7 @@ Open `http://localhost:8090` in your browser.
 ## 3. Connect Your Custom Domain & Update SEO URLs
 1. Buy your domain on **Cloudflare Registrar** (or Porkbun/BigRock/GoDaddy).
 2. Add it under **Cloudflare → Your Project → Domains → Add → Custom domain**.
-3. Replace `https://docmint-studio.workers.dev` across all files with `https://yourdomain.com` via VS Code (`Ctrl + Shift + H`), then `git push`.
+3. Replace `https://docpdfstudio.com` across all files with `https://yourdomain.com` via VS Code (`Ctrl + Shift + H`), then `git push`.
 
 ## 4. Google Search Console & AdSense
 1. Verify your domain in [Google Search Console](https://search.google.com/search-console/) and submit `sitemap.xml` (24 URLs).

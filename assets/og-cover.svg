@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="DocMint Studio - 100% Private Browser PDF, Image and HTML Tools">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="DocPdfStudio - 100% Private Browser PDF, Image and HTML Tools">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0F766E"/>
@@ -14,7 +14,7 @@
   <rect x="96" y="128" width="320" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.16"/>
   <text x="256" y="157" fill="#CCFBF1" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">100% IN-BROWSER • ZERO UPLOADS</text>
 
-  <text x="96" y="255" fill="#FFFFFF" font-family="Georgia, serif" font-size="68" font-weight="bold">DocMint Studio</text>
+  <text x="96" y="255" fill="#FFFFFF" font-family="Georgia, serif" font-size="68" font-weight="bold">DocPdfStudio</text>
   <text x="96" y="330" fill="#CCFBF1" font-family="Arial, sans-serif" font-size="34" font-weight="bold">Edit, Convert, Compress &amp; Rename Files</text>
   <text x="96" y="388" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="25">PDF • JPG • PNG • WebP • HTML • Free OCR • Exact Target-KB</text>
 

@@ -13,7 +13,7 @@
     return `${val.toFixed(i === 0 ? 0 : val < 10 ? 2 : 1)} ${units[i]}`;
   }
 
-  function sanitizeFilename(name, fallback = "docmint-output") {
+  function sanitizeFilename(name, fallback = "docpdfstudio-output") {
     const cleaned = String(name || "")
       .replace(/[<>:"/\\|?*\x00-\x1F]/g, "-")
       .replace(/\s+/g, "-")
@@ -287,7 +287,7 @@
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
               access_key: accessKey,
-              subject: "New message from DocMint Studio Contact",
+              subject: "New message from DocPdfStudio Contact",
               name,
               email,
               message: msg

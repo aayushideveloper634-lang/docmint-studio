@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://docmint-studio.workers.dev/sitemap.xml
+Sitemap: https://docpdfstudio.com/sitemap.xml
